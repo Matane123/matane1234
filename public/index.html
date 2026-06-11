@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Extracteur Objectif Croissance</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">BFMTV Business</p>
+          <h1>Extracteur Objectif Croissance</h1>
+          <p class="intro">
+            Récupère les dirigeants, prénoms, noms et entreprises depuis les
+            pages replay de l'émission.
+          </p>
+        </div>
+      </section>
+
+      <section class="tool">
+        <form id="scrapeForm" class="controls">
+          <label>
+            URL de départ
+            <input
+              id="url"
+              name="url"
+              type="url"
+              value="https://www.bfmtv.com/economie/replay-emissions/objectif-croissance/page12/"
+              required
+            />
+          </label>
+
+          <label>
+            Page début
+            <input id="start" name="start" type="number" min="1" value="12" />
+          </label>
+
+          <label>
+            Page fin
+            <input id="end" name="end" type="number" min="1" value="12" />
+          </label>
+
+          <button class="primary" type="submit">Scraper</button>
+        </form>
+
+        <div class="actions">
+          <div id="status" class="status">Prêt.</div>
+          <button id="downloadCsv" type="button" disabled>CSV</button>
+          <button id="downloadJson" type="button" disabled>JSON</button>
+        </div>
+
+        <div id="errors" class="errors" hidden></div>
+
+        <div class="tableWrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Prénom</th>
+                <th>Nom</th>
+                <th>Entreprise</th>
+                <th>Date</th>
+                <th>Contact officiel</th>
+                <th>Tel public auto</th>
+                <th>lemlist</th>
+                <th>Titre source</th>
+              </tr>
+            </thead>
+            <tbody id="rows">
+              <tr class="empty">
+                <td colspan="8">Lance une extraction pour remplir le tableau.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
